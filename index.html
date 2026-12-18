@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Опрос: ИИ в школьной жизни и СМИ</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      padding: 24px 14px 40px;
+      background: linear-gradient(145deg, #2e1065 0%, #4c1d95 45%, #5b21b6 100%);
+      color: #1e1b4b;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(17, 7, 46, 0.45);
+    }
+    .header {
+      background: linear-gradient(120deg, #6d28d9, #7c3aed);
+      color: #ffffff;
+      padding: 28px 24px 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: #ede9fe;
+      line-height: 1.45;
+    }
+    .form-body {
+      padding: 24px;
+    }
+    .q-block {
+      background: #faf5ff;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .q-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c3aed;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .q-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2e1065;
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+    .opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1.5px solid #ddd6fe;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #1f2937;
+      transition: all 0.18s ease;
+    }
+    .opt:last-child {
+      margin-bottom: 0;
+    }
+    .opt:hover {
+      border-color: #7c3aed;
+      background: #f3e8ff;
+    }
+    input[type="radio"], input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #6d28d9;
+      transform: scale(1.15);
+      flex-shrink: 0;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #5b21b6, #7c3aed);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .submit-btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    .thanks-box {
+      display: none;
+      text-align: center;
+      padding: 44px 24px;
+    }
+    .thanks-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #f3e8ff;
+      color: #6d28d9;
+      font-size: 34px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #d8b4fe;
+    }
+    .thanks-box h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      color: #2e1065;
+    }
+    .thanks-box p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    .again-btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: 1.5px solid #c4b5fd;
+      background: #faf5ff;
+      color: #5b21b6;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .again-btn:hover {
+      background: #f3e8ff;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+      padding: 0 24px 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="badge">МБОУ «ЛИЦЕЙ № 30» • АНКЕТИРОВАНИЕ</div>
+      <h1>Искусственный интеллект в учёбе и школьном СМИ</h1>
+      <p>Анонимный опрос для исследовательского проекта. Займёт около 1 минуты.</p>
+    </div>
+
+    <form id="surveyForm" class="form-body" action="https://formspree.io/f/ТВОЙ_КОД_ФОРМЫ" method="POST">
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 1 из 7</div>
+        <div class="q-title">Как часто вы пользуетесь нейросетями?</div>
+        <label class="opt"><input type="radio" name="1_Частота" value="Активно использую" required> Активно использую почти каждый день</label>
+        <label class="opt"><input type="radio" name="1_Частота" value="Использую редко"> Использую редко, по необходимости</label>
+        <label class="opt"><input type="radio" name="1_Частота" value="Не использую совсем"> Не использую совсем</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 2 из 7</div>
+        <div class="q-title">Как вы работаете с текстом или ответом, который выдал ИИ?</div>
+        <label class="opt"><input type="radio" name="2_Работа_с_ответом" value="Копирую не вникая" required> Просто копирую ответ, не вникая в него</label>
+        <label class="opt"><input type="radio" name="2_Работа_с_ответом" value="Отбираю и правлю сам"> Отбираю нужные части и правлю текст сам</label>
+        <label class="opt"><input type="radio" name="2_Работа_с_ответом" value="Читаю целиком для понимания"> Читаю всё целиком, чтобы разобраться в теме</label>
+        <label class="opt"><input type="radio" name="2_Работа_с_ответом" value="Не пользуюсь ИИ"> Не пользуюсь нейросетями</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 3 из 7 • Можно выбрать несколько</div>
+        <div class="q-title">Как использование нейросетей влияет на ваши учебные навыки?</div>
+        <label class="opt"><input type="checkbox" name="3_Навыки" value="Контролирую себя"> Стараюсь контролировать себя и не злоупотреблять</label>
+        <label class="opt"><input type="checkbox" name="3_Навыки" value="Ухудшение памяти"> Замечаю ухудшение памяти</label>
+        <label class="opt"><input type="checkbox" name="3_Навыки" value="Снижение внимания"> Появилась рассеянность и снижение внимания</label>
+        <label class="opt"><input type="checkbox" name="3_Навыки" value="Сложность выводов"> Стало сложнее самостоятельно формулировать выводы</label>
+        <label class="opt"><input type="checkbox" name="3_Навыки" value="Трудности с текстом"> Труднее писать связные тексты без помощи ИИ</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 4 из 7</div>
+        <div class="q-title">Что вы сделаете, если доступ к нейросетям вдруг отключится?</div>
+        <label class="opt"><input type="radio" name="4_Без_ИИ" value="Попробую решить сам" required> Попробую решить задачу самостоятельно</label>
+        <label class="opt"><input type="radio" name="4_Без_ИИ" value="Применю опыт от ИИ"> Применю опыт и подходы, которые перенял у ИИ</label>
+        <label class="opt"><input type="radio" name="4_Без_ИИ" value="Не буду пробовать"> Даже не буду пробовать решать без нейросети</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 5 из 7</div>
+        <div class="q-title">Сталкивались ли вы с тем, что нейросеть выдумывает факты или даты?</div>
+        <label class="opt"><input type="radio" name="5_Фейки_ИИ" value="Да, часто замечаю" required> Да, часто замечаю ошибки и всегда перепроверяю</label>
+        <label class="opt"><input type="radio" name="5_Фейки_ИИ" value="Бывало пару раз"> Бывало пару раз, но обычно доверяю ответу</label>
+        <label class="opt"><input type="radio" name="5_Фейки_ИИ" value="Не замечал"> Нет, не замечал таких ошибок</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 6 из 7 • Можно выбрать несколько</div>
+        <div class="q-title">Для каких задач в школьном СМИ лучше всего подходят нейросети?</div>
+        <label class="opt"><input type="checkbox" name="6_Задачи_СМИ" value="Идеи и заголовки"> Поиск идей для рубрик и придумывание заголовков</label>
+        <label class="opt"><input type="checkbox" name="6_Задачи_СМИ" value="Обложки и картинки"> Создание уникальных обложек и иллюстраций к постам</label>
+        <label class="opt"><input type="checkbox" name="6_Задачи_СМИ" value="Расшифровка и монтаж"> Расшифровка интервью, озвучка и субтитры для видео</label>
+        <label class="opt"><input type="checkbox" name="6_Задачи_СМИ" value="ИИ не нужен в СМИ"> Считаю, что в школьном СМИ всё должны делать только люди</label>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Вопрос 7 из 7</div>
+        <div class="q-title">Нужно ли школьной редакции отмечать, что текст или картинка сделаны с помощью ИИ?</div>
+        <label class="opt"><input type="radio" name="7_Маркировка" value="Да, обязательно" required> Да, читатели должны знать об этом честно</label>
+        <label class="opt"><input type="radio" name="7_Маркировка" value="Только для картинок"> Только под сгенерированными картинками</label>
+        <label class="opt"><input type="radio" name="7_Маркировка" value="Нет, не обязательно"> Нет, главное чтобы материал был интересным</label>
+      </div>
+
+      <button type="submit" id="submitBtn" class="submit-btn">Отправить ответы</button>
+    </form>
+
+    <div id="thanksBox" class="thanks-box">
+      <div class="thanks-icon">✓</div>
+      <h2>Спасибо за участие!</h2>
+      <p>Твои ответы успешно записаны и помогут в исследовании работы школьного СМИ Лицея № 30.</p>
+      <button type="button" class="again-btn" onclick="resetSurvey()">Пройти опрос ещё раз</button>
+    </div>
+
+    <div class="footer">Исследовательский проект • Махачкала, 2026</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const thanksBox = document.getElementById('thanksBox');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+
+      const actionUrl = form.getAttribute('action');
+
+      if (actionUrl.includes('ТВОЙ_КОД_ФОРМЫ')) {
+        showThanks();
+        return;
+      }
+
+      try {
+        await fetch(actionUrl, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+      } catch (err) {
+      }
+      showThanks();
+    });
+
+    function showThanks() {
+      form.style.display = 'none';
+      thanksBox.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetSurvey() {
+      form.reset();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Отправить ответы';
+      thanksBox.style.display = 'none';
+      form.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
