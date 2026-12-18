@@ -258,46 +258,16 @@
   </div>
 
   <script>
-    const form = document.getElementById('surveyForm');
-    const thanksBox = document.getElementById('thanksBox');
-    const submitBtn = document.getElementById('submitBtn');
+    const SCRIPT_URL = "https://google.com";
+const form = document.getElementById('surveyForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = new URLSearchParams();
+  for (const [k, v] of new FormData(form).entries()) data.append(k, data.has(k) ? data.get(k) + ", " + v : v);
+  await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: data });
+  form.style.display = 'none'; document.getElementById('thanksBox').style.display = 'block';
+});
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Отправка...';
-
-      const actionUrl = form.getAttribute('action');
-
-      if (actionUrl.includes('ТВОЙ_КОД_ФОРМЫ')) {
-        showThanks();
-        return;
-      }
-
-      try {
-        await fetch(actionUrl, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-      } catch (err) {
-      }
-      showThanks();
-    });
-
-    function showThanks() {
-      form.style.display = 'none';
-      thanksBox.style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function resetSurvey() {
-      form.reset();
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Отправить ответы';
-      thanksBox.style.display = 'none';
-      form.style.display = 'block';
-    }
   </script>
 
 </body>
